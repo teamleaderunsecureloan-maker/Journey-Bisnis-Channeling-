@@ -1,1344 +1,1343 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Kerja - Business Channeling Pilot Project</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-color: #1e3a8a;
-            --secondary-color: #3b82f6;
-            --accent-color: #60a5fa;
-            --success-color: #10b981;
-            --warning-color: #f59e0b;
-            --danger-color: #ef4444;
-            --text-primary: #1f2937;
-            --text-secondary: #6b7280;
-            --bg-primary: #ffffff;
-            --bg-secondary: #f9fafb;
-            --bg-accent: #eff6ff;
-            --border-color: #e5e7eb;
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.7;
-            color: var(--text-primary);
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 2rem 1rem;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: var(--bg-primary);
-            border-radius: 16px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            overflow: hidden;
-        }
-
-        .header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-            padding: 3rem 2rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>');
-            opacity: 0.1;
-        }
-
-        .header-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .header h2 {
-            font-size: 1.5rem;
-            font-weight: 400;
-            margin-bottom: 0.5rem;
-            opacity: 0.95;
-        }
-
-        .header p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            margin-top: 1rem;
-        }
-
-        .meta-info {
-            background: var(--bg-accent);
-            padding: 1.5rem 2rem;
-            border-bottom: 3px solid var(--secondary-color);
-        }
-
-        .meta-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .meta-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .meta-icon {
-            width: 48px;
-            height: 48px;
-            background: var(--secondary-color);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            flex-shrink: 0;
-        }
-
-        .meta-content h4 {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 0.25rem;
-        }
-
-        .meta-content p {
-            color: var(--text-primary);
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        .content {
-            padding: 3rem 2rem;
-        }
-
-        .section {
-            margin-bottom: 3rem;
-        }
-
-        .section-title {
-            color: var(--primary-color);
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 3px solid var(--secondary-color);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .section-number {
-            background: var(--secondary-color);
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            flex-shrink: 0;
-        }
-
-        .subsection {
-            margin: 2rem 0;
-        }
-
-        .subsection-title {
-            color: var(--secondary-color);
-            font-size: 1.35rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .subsection-number {
-            background: var(--accent-color);
-            color: white;
-            padding: 0.25rem 0.75rem;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: bold;
-        }
-
-        .card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin: 1.5rem 0;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.3s ease;
-        }
-
-        .card:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
-        }
-
-        .card-title {
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .card-title::before {
-            content: '●';
-            color: var(--secondary-color);
-            font-size: 1.5rem;
-        }
-
-        .highlight-box {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-            border-left: 4px solid var(--warning-color);
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin: 1.5rem 0;
-        }
-
-        .info-box {
-            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-            border-left: 4px solid var(--secondary-color);
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin: 1.5rem 0;
-        }
-
-        .success-box {
-            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-            border-left: 4px solid var(--success-color);
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin: 1.5rem 0;
-        }
-
-        .danger-box {
-            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-            border-left: 4px solid var(--danger-color);
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin: 1.5rem 0;
-        }
-
-        .list-styled {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .list-styled li {
-            padding: 0.75rem 0;
-            padding-left: 2rem;
-            position: relative;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .list-styled li:last-child {
-            border-bottom: none;
-        }
-
-        .list-styled li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--success-color);
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .table-container {
-            overflow-x: auto;
-            margin: 1.5rem 0;
-            border-radius: 12px;
-            box-shadow: var(--shadow-md);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-        }
-
-        thead {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-        }
-
-        th {
-            padding: 1rem;
-            text-align: left;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.875rem;
-            letter-spacing: 0.5px;
-        }
-
-        td {
-            padding: 1rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        tbody tr:hover {
-            background: var(--bg-accent);
-        }
-
-        tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 0.35rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .badge-high {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        .badge-medium {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        .badge-success {
-            background: #d1fae5;
-            color: #065f46;
-        }
-
-        .badge-info {
-            background: #dbeafe;
-            color: #1e40af;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .stat-card {
-            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
-            color: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: var(--shadow-md);
-            transition: transform 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .stat-value {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            font-size: 0.875rem;
-            opacity: 0.9;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .chapter-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1rem;
-            margin: 1.5rem 0;
-        }
-
-        .chapter-item {
-            background: white;
-            border: 2px solid var(--border-color);
-            border-radius: 10px;
-            padding: 1.25rem;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .chapter-item:hover {
-            border-color: var(--secondary-color);
-            box-shadow: var(--shadow-md);
-            transform: translateX(5px);
-        }
-
-        .chapter-number {
-            background: var(--secondary-color);
-            color: white;
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-
-        .chapter-title {
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.25rem;
-        }
-
-        .chapter-desc {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        .timeline {
-            position: relative;
-            padding-left: 2rem;
-            margin: 2rem 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(180deg, var(--secondary-color) 0%, var(--accent-color) 100%);
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-bottom: 2rem;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -2.5rem;
-            top: 0;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background: var(--secondary-color);
-            border: 3px solid white;
-            box-shadow: 0 0 0 3px var(--secondary-color);
-        }
-
-        .timeline-content {
-            background: var(--bg-secondary);
-            padding: 1.25rem;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-        }
-
-        .timeline-title {
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .footer {
-            background: var(--bg-secondary);
-            padding: 2rem;
-            border-top: 3px solid var(--secondary-color);
-            text-align: center;
-            color: var(--text-secondary);
-        }
-
-        .footer-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .footer-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 1rem;
-        }
-
-        @media print {
-            body {
-                background: white;
-                padding: 0;
-            }
-            
-            .container {
-                box-shadow: none;
-            }
-            
-            .card:hover,
-            .stat-card:hover,
-            .chapter-item:hover {
-                transform: none;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 1.75rem;
-            }
-            
-            .header h2 {
-                font-size: 1.25rem;
-            }
-            
-            .content {
-                padding: 2rem 1rem;
-            }
-            
-            .section-title {
-                font-size: 1.5rem;
-            }
-            
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .pill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin: 1rem 0;
-        }
-
-        .pill {
-            background: var(--bg-accent);
-            color: var(--secondary-color);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            border: 2px solid var(--secondary-color);
-            transition: all 0.3s ease;
-        }
-
-        .pill:hover {
-            background: var(--secondary-color);
-            color: white;
-        }
-
-        .quote {
-            border-left: 4px solid var(--secondary-color);
-            padding: 1rem 1.5rem;
-            margin: 1.5rem 0;
-            background: var(--bg-secondary);
-            border-radius: 0 8px 8px 0;
-            font-style: italic;
-            color: var(--text-secondary);
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .progress-bar {
-            background: var(--border-color);
-            height: 8px;
-            border-radius: 10px;
-            overflow: hidden;
-            margin: 0.5rem 0;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--success-color) 0%, var(--secondary-color) 100%);
-            border-radius: 10px;
-            transition: width 0.3s ease;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Kerja - Business Channeling Pilot Project</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+:root {
+--primary-color: #1e3a8a;
+--secondary-color: #3b82f6;
+--accent-color: #60a5fa;
+--success-color: #10b981;
+--warning-color: #f59e0b;
+--danger-color: #ef4444;
+--text-primary: #1f2937;
+--text-secondary: #6b7280;
+--bg-primary: #ffffff;
+--bg-secondary: #f9fafb;
+--bg-accent: #eff6ff;
+--border-color: #e5e7eb;
+--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+line-height: 1.7;
+color: var(--text-primary);
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+min-height: 100vh;
+padding: 2rem 1rem;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+background: var(--bg-primary);
+border-radius: 16px;
+box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+overflow: hidden;
+}
+
+.header {
+background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+color: white;
+padding: 3rem 2rem;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.header::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>');
+opacity: 0.1;
+}
+
+.header-content {
+position: relative;
+z-index: 1;
+}
+
+.header h1 {
+font-size: 2.5rem;
+font-weight: 700;
+margin-bottom: 0.5rem;
+text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header h2 {
+font-size: 1.5rem;
+font-weight: 400;
+margin-bottom: 0.5rem;
+opacity: 0.95;
+}
+
+.header p {
+font-size: 1.1rem;
+opacity: 0.9;
+margin-top: 1rem;
+}
+
+.meta-info {
+background: var(--bg-accent);
+padding: 1.5rem 2rem;
+border-bottom: 3px solid var(--secondary-color);
+}
+
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 1.5rem;
+}
+
+.meta-item {
+display: flex;
+align-items: center;
+gap: 1rem;
+}
+
+.meta-icon {
+width: 48px;
+height: 48px;
+background: var(--secondary-color);
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-weight: bold;
+flex-shrink: 0;
+}
+
+.meta-content h4 {
+color: var(--text-secondary);
+font-size: 0.875rem;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+margin-bottom: 0.25rem;
+}
+
+.meta-content p {
+color: var(--text-primary);
+font-weight: 600;
+font-size: 1rem;
+}
+
+.content {
+padding: 3rem 2rem;
+}
+
+.section {
+margin-bottom: 3rem;
+}
+
+.section-title {
+color: var(--primary-color);
+font-size: 1.75rem;
+font-weight: 700;
+margin-bottom: 1rem;
+padding-bottom: 0.5rem;
+border-bottom: 3px solid var(--secondary-color);
+display: flex;
+align-items: center;
+gap: 0.75rem;
+}
+
+.section-number {
+background: var(--secondary-color);
+color: white;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: bold;
+flex-shrink: 0;
+}
+
+.subsection {
+margin: 2rem 0;
+}
+
+.subsection-title {
+color: var(--secondary-color);
+font-size: 1.35rem;
+font-weight: 600;
+margin-bottom: 1rem;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.subsection-number {
+background: var(--accent-color);
+color: white;
+padding: 0.25rem 0.75rem;
+border-radius: 6px;
+font-size: 0.9rem;
+font-weight: bold;
+}
+
+.card {
+background: var(--bg-secondary);
+border: 1px solid var(--border-color);
+border-radius: 12px;
+padding: 1.5rem;
+margin: 1.5rem 0;
+box-shadow: var(--shadow-sm);
+transition: all 0.3s ease;
+}
+
+.card:hover {
+box-shadow: var(--shadow-md);
+transform: translateY(-2px);
+}
+
+.card-title {
+font-weight: 600;
+color: var(--primary-color);
+margin-bottom: 1rem;
+font-size: 1.1rem;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.card-title::before {
+content: '●';
+color: var(--secondary-color);
+font-size: 1.5rem;
+}
+
+.highlight-box {
+background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+border-left: 4px solid var(--warning-color);
+padding: 1.5rem;
+border-radius: 8px;
+margin: 1.5rem 0;
+}
+
+.info-box {
+background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+border-left: 4px solid var(--secondary-color);
+padding: 1.5rem;
+border-radius: 8px;
+margin: 1.5rem 0;
+}
+
+.success-box {
+background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+border-left: 4px solid var(--success-color);
+padding: 1.5rem;
+border-radius: 8px;
+margin: 1.5rem 0;
+}
+
+.danger-box {
+background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+border-left: 4px solid var(--danger-color);
+padding: 1.5rem;
+border-radius: 8px;
+margin: 1.5rem 0;
+}
+
+.list-styled {
+list-style: none;
+padding-left: 0;
+}
+
+.list-styled li {
+padding: 0.75rem 0;
+padding-left: 2rem;
+position: relative;
+border-bottom: 1px solid var(--border-color);
+}
+
+.list-styled li:last-child {
+border-bottom: none;
+}
+
+.list-styled li::before {
+content: '✓';
+position: absolute;
+left: 0;
+color: var(--success-color);
+font-weight: bold;
+font-size: 1.2rem;
+}
+
+.table-container {
+overflow-x: auto;
+margin: 1.5rem 0;
+border-radius: 12px;
+box-shadow: var(--shadow-md);
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+background: white;
+}
+
+thead {
+background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+color: white;
+}
+
+th {
+padding: 1rem;
+text-align: left;
+font-weight: 600;
+text-transform: uppercase;
+font-size: 0.875rem;
+letter-spacing: 0.5px;
+}
+
+td {
+padding: 1rem;
+border-bottom: 1px solid var(--border-color);
+}
+
+tbody tr:hover {
+background: var(--bg-accent);
+}
+
+tbody tr:last-child td {
+border-bottom: none;
+}
+
+.badge {
+display: inline-block;
+padding: 0.35rem 0.75rem;
+border-radius: 20px;
+font-size: 0.875rem;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+
+.badge-high {
+background: #fee2e2;
+color: #991b1b;
+}
+
+.badge-medium {
+background: #fef3c7;
+color: #92400e;
+}
+
+.badge-success {
+background: #d1fae5;
+color: #065f46;
+}
+
+.badge-info {
+background: #dbeafe;
+color: #1e40af;
+}
+
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 1.5rem;
+margin: 2rem 0;
+}
+
+.stat-card {
+background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+color: white;
+padding: 1.5rem;
+border-radius: 12px;
+text-align: center;
+box-shadow: var(--shadow-md);
+transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+transform: translateY(-5px);
+}
+
+.stat-value {
+font-size: 2rem;
+font-weight: 700;
+margin-bottom: 0.5rem;
+}
+
+.stat-label {
+font-size: 0.875rem;
+opacity: 0.9;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+
+.chapter-list {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 1rem;
+margin: 1.5rem 0;
+}
+
+.chapter-item {
+background: white;
+border: 2px solid var(--border-color);
+border-radius: 10px;
+padding: 1.25rem;
+transition: all 0.3s ease;
+cursor: pointer;
+}
+
+.chapter-item:hover {
+border-color: var(--secondary-color);
+box-shadow: var(--shadow-md);
+transform: translateX(5px);
+}
+
+.chapter-number {
+background: var(--secondary-color);
+color: white;
+width: 32px;
+height: 32px;
+border-radius: 6px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-weight: bold;
+margin-bottom: 0.5rem;
+}
+
+.chapter-title {
+font-weight: 600;
+color: var(--text-primary);
+margin-bottom: 0.25rem;
+}
+
+.chapter-desc {
+font-size: 0.875rem;
+color: var(--text-secondary);
+line-height: 1.5;
+}
+
+.timeline {
+position: relative;
+padding-left: 2rem;
+margin: 2rem 0;
+}
+
+.timeline::before {
+content: '';
+position: absolute;
+left: 0;
+top: 0;
+bottom: 0;
+width: 3px;
+background: linear-gradient(180deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+}
+
+.timeline-item {
+position: relative;
+padding-bottom: 2rem;
+}
+
+.timeline-item::before {
+content: '';
+position: absolute;
+left: -2.5rem;
+top: 0;
+width: 15px;
+height: 15px;
+border-radius: 50%;
+background: var(--secondary-color);
+border: 3px solid white;
+box-shadow: 0 0 0 3px var(--secondary-color);
+}
+
+.timeline-content {
+background: var(--bg-secondary);
+padding: 1.25rem;
+border-radius: 10px;
+border: 1px solid var(--border-color);
+}
+
+.timeline-title {
+font-weight: 600;
+color: var(--primary-color);
+margin-bottom: 0.5rem;
+}
+
+.footer {
+background: var(--bg-secondary);
+padding: 2rem;
+border-top: 3px solid var(--secondary-color);
+text-align: center;
+color: var(--text-secondary);
+}
+
+.footer-content {
+max-width: 800px;
+margin: 0 auto;
+}
+
+.footer-title {
+font-size: 1.25rem;
+font-weight: 600;
+color: var(--text-primary);
+margin-bottom: 1rem;
+}
+
+@media print {
+body {
+background: white;
+padding: 0;
+}
+
+.container {
+box-shadow: none;
+}
+
+.card:hover,
+.stat-card:hover,
+.chapter-item:hover {
+transform: none;
+}
+}
+
+@media (max-width: 768px) {
+.header h1 {
+font-size: 1.75rem;
+}
+
+.header h2 {
+font-size: 1.25rem;
+}
+
+.content {
+padding: 2rem 1rem;
+}
+
+.section-title {
+font-size: 1.5rem;
+}
+
+.stats-grid {
+grid-template-columns: 1fr;
+}
+}
+
+.pill-list {
+display: flex;
+flex-wrap: wrap;
+gap: 0.75rem;
+margin: 1rem 0;
+}
+
+.pill {
+background: var(--bg-accent);
+color: var(--secondary-color);
+padding: 0.5rem 1rem;
+border-radius: 20px;
+font-size: 0.875rem;
+font-weight: 600;
+border: 2px solid var(--secondary-color);
+transition: all 0.3s ease;
+}
+
+.pill:hover {
+background: var(--secondary-color);
+color: white;
+}
+
+.quote {
+border-left: 4px solid var(--secondary-color);
+padding: 1rem 1.5rem;
+margin: 1.5rem 0;
+background: var(--bg-secondary);
+border-radius: 0 8px 8px 0;
+font-style: italic;
+color: var(--text-secondary);
+}
+
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 1.5rem;
+margin: 1.5rem 0;
+}
+
+.progress-bar {
+background: var(--border-color);
+height: 8px;
+border-radius: 10px;
+overflow: hidden;
+margin: 0.5rem 0;
+}
+
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(--success-color) 0%, var(--secondary-color) 100%);
+border-radius: 10px;
+transition: width 0.3s ease;
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <div class="header-content">
-                <h1>PORTFOLIO KERJA</h1>
-                <h2>BUSINESS CHANNELING PILOT PROJECT</h2>
-                <p>Kopnuspos Strategic Partnership Initiative</p>
-            </div>
-        </div>
-
-        <!-- Meta Information -->
-        <div class="meta-info">
-            <div class="meta-grid">
-                <div class="meta-item">
-                    <div class="meta-icon">📊</div>
-                    <div class="meta-content">
-                        <h4>Divisi</h4>
-                        <p>Pension Business Division</p>
-                    </div>
-                </div>
-                <div class="meta-item">
-                    <div class="meta-icon">📅</div>
-                    <div class="meta-content">
-                        <h4>Periode Pengerjaan</h4>
-                        <p>November 2024 - Februari 2025</p>
-                    </div>
-                </div>
-                <div class="meta-item">
-                    <div class="meta-icon">✅</div>
-                    <div class="meta-content">
-                        <h4>Status Project</h4>
-                        <p>Design & Documentation Phase Completed</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Content -->
-        <div class="content">
-            <!-- Executive Summary -->
-            <section class="section">
-                <h2 class="section-title">
-                    <span class="section-number">📋</span>
-                    EXECUTIVE SUMMARY
-                </h2>
-                
-                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8;">
-                    Dokumen ini merupakan portfolio kerja komprehensif yang menggambarkan seluruh pekerjaan perancangan dan dokumentasi yang telah diselesaikan untuk Business Channeling Pilot Project dengan Kopnuspos. Project ini dirancang sebagai strategi mitigasi NPL untuk menyelamatkan 610 debitur dengan total outstanding Rp 90 Miliar yang terdampak kebijakan PT Taspen April 2025.
-                </p>
-
-                <div class="danger-box">
-                    <h3 style="margin-bottom: 1rem; font-weight: 700; color: var(--danger-color);">⚠️ KONTEKS KRITIS PROJECT</h3>
-                    <div class="stats-grid" style="margin-top: 1rem;">
-                        <div class="stat-card" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
-                            <div class="stat-value">610</div>
-                            <div class="stat-label">Debitur at Risk</div>
-                        </div>
-                        <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
-                            <div class="stat-value">Rp 90 M</div>
-                            <div class="stat-label">Total Outstanding</div>
-                        </div>
-                        <div class="stat-card" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
-                            <div class="stat-value">55%</div>
-                            <div class="stat-label">dari Total Portofolio</div>
-                        </div>
-                    </div>
-                    <p style="margin-top: 1rem; font-weight: 600;">
-                        <strong>Strategic Impact:</strong> 55% dari total portofolio kredit pensiun BWS<br>
-                        <strong>Urgency:</strong> Risiko tinggi peningkatan NPL jika tidak ada solusi alternatif
-                    </p>
-                </div>
-
-                <div class="success-box">
-                    <h3 style="margin-bottom: 1rem; font-weight: 700; color: var(--success-color);">🎯 Pencapaian Utama:</h3>
-                    <ul class="list-styled">
-                        <li>Penyusunan dokumen overview komprehensif (8 bab) mencakup business model, risk analysis, operational flow, infrastructure requirements, dan KPI framework</li>
-                        <li>Desain matriks koordinasi lintas divisi dengan RACI framework yang jelas melibatkan 13 unit kerja</li>
-                        <li>Identifikasi dan dokumentasi seluruh aspek kritis yang memerlukan opini dari Risk Management dan Compliance Division</li>
-                        <li>Penyusunan timeline implementasi 16 minggu dengan 5 fase yang terstruktur</li>
-                        <li>Perancangan aspek akuntansi interim untuk memastikan compliance sejak hari pertama</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- BAB I -->
-            <section class="section">
-                <h2 class="section-title">
-                    <span class="section-number">1</span>
-                    RINGKASAN PEKERJAAN YANG TELAH DISELESAIKAN
-                </h2>
-
-                <!-- 1.1 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">1.1</span>
-                        Dokumentasi Strategis & Business Model
-                    </h3>
-
-                    <div class="card">
-                        <h4 class="card-title">Dokumen Overview Project Business Channeling</h4>
-                        <p style="margin-bottom: 1rem;">Telah diselesaikan penyusunan dokumen overview komprehensif dalam format HTML interaktif yang mencakup:</p>
-                        
-                        <div class="chapter-list">
-                            <div class="chapter-item">
-                                <div class="chapter-number">I</div>
-                                <div class="chapter-title">Ringkasan Eksekutif dan Rasional Bisnis</div>
-                                <div class="chapter-desc">Latar belakang masalah, objektif bisnis, ruang lingkup pilot project, dan mekanisme kerjasama channeling</div>
-                            </div>
-                            <div class="chapter-item">
-                                <div class="chapter-number">II</div>
-                                <div class="chapter-title">Analisis Situasi</div>
-                                <div class="chapter-desc">Identifikasi masalah utama (isu Taspen dan potensi NPL), justifikasi pemilihan mitra Kopnuspos</div>
-                            </div>
-                            <div class="chapter-item">
-                                <div class="chapter-number">III</div>
-                                <div class="chapter-title">Desain Model Bisnis</div>
-                                <div class="chapter-desc">Struktur model channeling, profil debitur, mekanisme 8 tahap pengajuan & persetujuan, mekanisme pencairan dengan DCRM, dan mekanisme angsuran bulanan</div>
-                            </div>
-                            <div class="chapter-item">
-                                <div class="chapter-number">IV</div>
-                                <div class="chapter-title">Proses Bisnis End-to-End</div>
-                                <div class="chapter-desc">7 fase dari data acquisition hingga exit mechanism</div>
-                            </div>
-                            <div class="chapter-item">
-                                <div class="chapter-number">V</div>
-                                <div class="chapter-title">Infrastruktur Pendukung</div>
-                                <div class="chapter-desc">Aplikasi internal, integrasi core banking, data security, audit trail, dan dashboard monitoring</div>
-                            </div>
-                            <div class="chapter-item">
-                                <div class="chapter-number">VI</div>
-                                <div class="chapter-title">Identifikasi Risiko Utama</div>
-                                <div class="chapter-desc">Risiko operasional (HIGH), hukum & kepatuhan (HIGH), kredit (HIGH), mitra (MEDIUM), dan koordinasi internal (MEDIUM)</div>
-                            </div>
-                            <div class="chapter-item">
-                                <div class="chapter-number">VII</div>
-                                <div class="chapter-title">Strategi Mitigasi</div>
-                                <div class="chapter-desc">Control mechanism untuk setiap kategori risiko yang teridentifikasi</div>
-                            </div>
-                            <div class="chapter-item">
-                                <div class="chapter-number">VIII</div>
-                                <div class="chapter-title">KPI & Evaluasi</div>
-                                <div class="chapter-desc">Framework evaluasi dengan Business KPI, Risk KPI, Operational KPI, Partner KPI, dan System KPI</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 1.2 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">1.2</span>
-                        Koordinasi & Project Management
-                    </h3>
-
-                    <div class="card">
-                        <h4 class="card-title">Dashboard Project Management Interaktif</h4>
-                        <p style="margin-bottom: 1rem;">Telah dikembangkan dashboard HTML interaktif yang berfungsi sebagai:</p>
-                        
-                        <div class="grid-2">
-                            <div class="info-box">
-                                <h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">🎯 Strategic Foundation Page</h4>
-                                <p>Menjelaskan 5 pilar strategis project yang mencakup:</p>
-                                <div class="pill-list" style="margin-top: 0.75rem;">
-                                    <span class="pill">Strategi Penyelamatan Portofolio</span>
-                                    <span class="pill">Infrastruktur Data & Sistem</span>
-                                    <span class="pill">Solusi Akuntansi Interim</span>
-                                    <span class="pill">Tata Kelola Operasional & SOP</span>
-                                    <span class="pill">Matriks RACI & Timeline</span>
-                                </div>
-                            </div>
-
-                            <div class="info-box">
-                                <h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">📅 Timeline Management</h4>
-                                <p>Pemetaan 16 minggu pelaksanaan dalam:</p>
-                                <ul style="margin-top: 0.75rem; padding-left: 1.5rem;">
-                                    <li>5 fase utama</li>
-                                    <li>23 aktivitas detail</li>
-                                    <li>Milestone tracking</li>
-                                </ul>
-                            </div>
-
-                            <div class="info-box">
-                                <h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">📊 RACI Matrix</h4>
-                                <p>Matriks tanggung jawab melibatkan 13 unit kerja:</p>
-                                <div style="font-size: 0.875rem; margin-top: 0.5rem; line-height: 1.6;">
-                                    Bisnis Pensiun, Kemitraan, MIS Data, Loan Review, Loan Monitoring, Ops Kredit, IT CBS, IT Non-CBS, Legal, S&F, Compliance, Risk, Unit Bisnis
-                                </div>
-                            </div>
-
-                            <div class="info-box">
-                                <h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">✅ Activity Tracking</h4>
-                                <p>Sistem pelacakan progress dengan:</p>
-                                <ul style="margin-top: 0.75rem; padding-left: 1.5rem;">
-                                    <li>Status monitoring (not-started, in-progress, blocked, done)</li>
-                                    <li>PIC assignment</li>
-                                    <li>Progress indicator</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 1.3 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">1.3</span>
-                        Aspek Akuntansi & Pelaporan
-                    </h3>
-
-                    <div class="card">
-                        <h4 class="card-title">Bahan Meeting Koordinasi dengan Akunting & Pelaporan</h4>
-                        <p style="margin-bottom: 1rem;">Telah disiapkan materi komprehensif untuk koordinasi dengan divisi Akunting & Pelaporan mencakup:</p>
-                        
-                        <ul class="list-styled">
-                            <li>Mekanisme pencatatan akuntansi untuk skema channeling yang berbeda dari kredit konvensional</li>
-                            <li>Perlakuan akuntansi untuk rekening penampungan debitur (bukan rekening pribadi)</li>
-                            <li>Mekanisme pelaporan ke OJK (LBU) dan SLIK dengan pertimbangan struktur three-party</li>
-                            <li>Disclosure requirements dalam laporan keuangan terkait kerjasama channeling</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 1.4 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">1.4</span>
-                        Identifikasi Aspek Kritis untuk Risk & Compliance
-                    </h3>
-
-                    <div class="grid-2">
-                        <div class="card">
-                            <h4 class="card-title">Draft Memo Propose untuk Risk Management Division</h4>
-                            <p style="margin-bottom: 1rem;">Telah diidentifikasi dan didokumentasikan aspek-aspek kritis yang memerlukan opini Risk Management:</p>
-                            
-                            <div class="table-container">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Kategori Risiko</th>
-                                            <th>Pertanyaan Kritis untuk Opini</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><span class="badge badge-high">Risiko Operasional</span></td>
-                                            <td>
-                                                <ul style="margin: 0; padding-left: 1.5rem;">
-                                                    <li>Kecukupan DCRM dua tahap untuk mitigasi fraud & data fiktif</li>
-                                                    <li>Risk appetite terhadap model TBO (pencairan tanpa dokumen fisik)</li>
-                                                    <li>Batasan nilai maksimal per debitur atau % portfolio</li>
-                                                    <li>Mekanisme follow-up jika dokumen 30 hari tidak lengkap</li>
-                                                </ul>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="badge badge-high">Risiko Kredit</span></td>
-                                            <td>
-                                                <ul style="margin: 0; padding-left: 1.5rem;">
-                                                    <li>Penilaian struktur BWS pemilik dana tapi debitur tidak berhubungan langsung</li>
-                                                    <li>Risiko penyalahgunaan dana via rekening penampungan & intermediary</li>
-                                                    <li>Posisi legal BWS dalam collection (perjanjian kredit dengan Kopnuspos)</li>
-                                                    <li>Validasi proof of receipt ke debitur & evaluasi DSR 95%</li>
-                                                </ul>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="badge badge-medium">Risiko Mitra</span></td>
-                                            <td>
-                                                <ul style="margin: 0; padding-left: 1.5rem;">
-                                                    <li>Tingkat ketergantungan BWS pada kinerja Kopnuspos</li>
-                                                    <li>Kekuatan klausul buy back dengan wording "mengupayakan"</li>
-                                                    <li>Contingency plan untuk keterlambatan bulk payment, terminasi kerjasama, atau kesulitan keuangan Kopnuspos</li>
-                                                </ul>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="badge badge-medium">Risiko Konsentrasi</span></td>
-                                            <td>
-                                                <ul style="margin: 0; padding-left: 1.5rem;">
-                                                    <li>Exposure Rp 90 M pada satu mitra</li>
-                                                    <li>Batasan maksimal portfolio channeling terhadap total aset</li>
-                                                    <li>Strategi diversifikasi jika di-scale up</li>
-                                                </ul>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="badge badge-high">Risiko Reputasi</span></td>
-                                            <td>
-                                                <ul style="margin: 0; padding-left: 1.5rem;">
-                                                    <li>Penilaian risiko jika pilot gagal</li>
-                                                    <li>Kebutuhan communication strategy & complaint handling</li>
-                                                </ul>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="card">
-                            <h4 class="card-title">Draft Memo Propose untuk Compliance Division</h4>
-                            <p style="margin-bottom: 1rem;">Telah diidentifikasi dan didokumentasikan aspek-aspek kritis yang memerlukan opini Compliance:</p>
-                            
-                            <div class="table-container">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Aspek Compliance</th>
-                                            <th>Pertanyaan Kritis untuk Opini</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>Kerangka Regulasi</strong></td>
-                                            <td>
-                                                <ul style="margin: 0; padding-left: 1.5rem;">
-                                                    <li>Compliance dengan ketentuan OJK untuk kerjasama dengan pihak ketiga</li>
-                                                    <li>Klasifikasi status Kopnuspos dalam regulasi perbankan</li>
-                                                    <li>Kebutuhan izin/registrasi/notifikasi khusus ke OJK</li>
-                                                    <li>Gap compliance dari struktur perjanjian debitur-Kopnuspos</li>
-                                                </ul>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>PDP (UU 27/2022)</strong></td>
-                                            <td>
-                                                <ul style="margin: 0; padding-left: 1.5rem;">
-                                                    <li>Compliance data sharing 610 debitur dengan UU PDP</li>
-                                                    <li>Mekanisme consent debitur sebelum data dibagikan</li>
-                                                    <li>Dokumen yang perlu disiapkan (DPA, Confidentiality Agreement)</li>
-                                                </ul>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Dokumentasi Kredit</strong></td>
-                                            <td>
-                                                <ul style="margin: 0; padding-left: 1.5rem;">
-                                                    <li>Compliance model TBO dengan ketentuan administrasi kredit</li>
-                                                    <li>Compliance terhadap prinsip KYC dalam model TBO</li>
-                                                    <li>Kebutuhan persetujuan OJK untuk pilot dengan risiko dokumentasi tinggi</li>
-                                                </ul>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Pelaporan Regulator</strong></td>
-                                            <td>
-                                                <ul style="margin: 0; padding-left: 1.5rem;">
-                                                    <li>Mekanisme pelaporan channeling dalam LBU ke OJK</li>
-                                                    <li>Pelaporan ke SLIK (kreditor: BWS atau Kopnuspos?)</li>
-                                                    <li>Disclosure khusus dalam laporan keuangan</li>
-                                                    <li>Pelaporan restrukturisasi/NPL & kebutuhan special reporting</li>
-                                                </ul>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>AML/CTF</strong></td>
-                                            <td>
-                                                <ul style="margin: 0; padding-left: 1.5rem;">
-                                                    <li>Penerapan CDD dalam channeling (rely on KYC Kopnuspos?)</li>
-                                                    <li>Transaction monitoring untuk bulk payment mechanism</li>
-                                                    <li>Memastikan Kopnuspos menerapkan prinsip AML/CTF</li>
-                                                </ul>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- BAB II -->
-            <section class="section">
-                <h2 class="section-title">
-                    <span class="section-number">2</span>
-                    KOMPLEKSITAS PROJECT DAN DEPENDENCY ANALYSIS
-                </h2>
-
-                <!-- 2.1 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">2.1</span>
-                        Tingkat Kompleksitas Project
-                    </h3>
-
-                    <p style="margin-bottom: 1.5rem;">Project Business Channeling memiliki tingkat kompleksitas yang sangat tinggi dengan karakteristik sebagai berikut:</p>
-
-                    <div class="grid-2">
-                        <div class="highlight-box">
-                            <h4 style="font-weight: 600; margin-bottom: 0.75rem;">🔄 Multi-Stakeholder Coordination</h4>
-                            <p>Melibatkan 13 unit kerja internal BWS dengan peran dan tanggung jawab yang saling terkait, ditambah koordinasi eksternal dengan Kopnuspos dan PT Pos</p>
-                        </div>
-
-                        <div class="danger-box">
-                            <h4 style="font-weight: 600; margin-bottom: 0.75rem;">⚠️ High Risk by Design</h4>
-                            <p>Model TBO (To Be Observed) dengan pencairan tanpa dokumen fisik lengkap di awal merupakan pendekatan yang inherently high-risk dan memerlukan assessment mendalam</p>
-                        </div>
-
-                        <div class="highlight-box">
-                            <h4 style="font-weight: 600; margin-bottom: 0.75rem;">📜 Regulatory Uncertainty</h4>
-                            <p>Struktur three-party (BWS-Kopnuspos-Debitur) belum ada preseden di BWS dan memerlukan clarity dari perspektif compliance dan legal</p>
-                        </div>
-
-                        <div class="info-box">
-                            <h4 style="font-weight: 600; margin-bottom: 0.75rem;">💻 Technical Integration Complexity</h4>
-                            <p>Memerlukan modifikasi Core Banking System, pengembangan middleware/non-CBS, dan integrasi data dari file TXT mitra</p>
-                        </div>
-
-                        <div class="success-box">
-                            <h4 style="font-weight: 600; margin-bottom: 0.75rem;">📊 Accounting Innovation</h4>
-                            <p>Memerlukan desain mekanisme pencatatan akuntansi baru yang berbeda dari kredit konvensional</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2.2 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">2.2</span>
-                        Critical Dependencies
-                    </h3>
-
-                    <p style="margin-bottom: 1.5rem;">Keberhasilan implementasi project ini bergantung pada beberapa faktor kritis yang saat ini masih dalam proses klarifikasi:</p>
-
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Dependency Area</th>
-                                    <th>Current Status</th>
-                                    <th>Impact</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>Risk Management Opini</strong></td>
-                                    <td><span class="badge badge-medium">Draft memo tersedia, belum diajukan formal</span></td>
-                                    <td>Menentukan risk appetite, risk limits, dan kelayakan model TBO</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Compliance Opini</strong></td>
-                                    <td><span class="badge badge-medium">Draft memo tersedia, belum diajukan formal</span></td>
-                                    <td>Menentukan compliance dengan OJK, UU PDP, dan kebutuhan legal opinion</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Akuntansi Solution</strong></td>
-                                    <td><span class="badge badge-medium">Materi koordinasi tersedia, belum meeting formal</span></td>
-                                    <td>Menentukan mekanisme pencatatan dan pelaporan yang compliant</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>IT Infrastructure</strong></td>
-                                    <td><span class="badge badge-info">Requirements terdefinisi, belum SR/BRD formal</span></td>
-                                    <td>Timeline 6 minggu untuk development CBS dan non-CBS</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Legal Documentation</strong></td>
-                                    <td><span class="badge badge-info">Framework terdefinisi</span></td>
-                                    <td>Finalisasi MoU, perjanjian kredit</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Management Direction</strong></td>
-                                    <td><span class="badge badge-high">Belum ada arahan formal untuk Go/No-Go decision</span></td>
-                                    <td>Menentukan apakah project dilanjutkan atau di-hold untuk kajian lebih mendalam</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- 2.3 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">2.3</span>
-                        Gap Analysis
-                    </h3>
-
-                    <p style="margin-bottom: 1.5rem;">Berdasarkan pemetaan komprehensif yang telah dilakukan, berikut adalah gap yang masih ada:</p>
-
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-content">
-                                <div class="timeline-title">Strategic Clarity Gap</div>
-                                <p>Belum ada keputusan strategis dari manajemen apakah project ini akan dilanjutkan mengingat tingkat kompleksitas dan risk yang tinggi</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content">
-                                <div class="timeline-title">Risk Appetite Gap</div>
-                                <p>Belum ada guidance dari Risk Management tentang acceptable risk level untuk model TBO dan channeling structure</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content">
-                                <div class="timeline-title">Regulatory Clarity Gap</div>
-                                <p>Belum ada assessment dari Compliance tentang compliance dengan regulasi OJK, UU PDP, dan kebutuhan komunikasi formal dengan regulator</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content">
-                                <div class="timeline-title">Accounting Treatment Gap</div>
-                                <p>Belum ada finalisasi mekanisme pencatatan akuntansi dan pelaporan yang compliant untuk skema channeling</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content">
-                                <div class="timeline-title">Operational Readiness Gap</div>
-                                <p>Belum ada finalisasi SOP operasional, sistem IT, dan training untuk unit bisnis yang akan menjalankan pilot</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- BAB III -->
-            <section class="section">
-                <h2 class="section-title">
-                    <span class="section-number">3</span>
-                    VALUE PROPOSITION PEKERJAAN YANG TELAH DILAKUKAN
-                </h2>
-
-                <!-- 3.1 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">3.1</span>
-                        Kontribusi terhadap Strategic Decision Making
-                    </h3>
-
-                    <p style="margin-bottom: 1.5rem;">Pekerjaan yang telah diselesaikan memberikan value signifikan dalam mendukung pengambilan keputusan strategis:</p>
-
-                    <div class="grid-2">
-                        <div class="card">
-                            <h4 class="card-title">Comprehensive Risk Visibility</h4>
-                            <p>Dokumentasi lengkap seluruh risiko (operasional, kredit, mitra, konsentrasi, compliance, reputasi) memungkinkan leadership untuk memahami fully informed decision landscape</p>
-                        </div>
-
-                        <div class="card">
-                            <h4 class="card-title">Clear Trade-off Analysis</h4>
-                            <p>Perbandingan antara benefit (penyelamatan portfolio Rp 90 M, validasi model bisnis baru) dengan cost dan risk memberikan basis untuk cost-benefit analysis</p>
-                        </div>
-
-                        <div class="card">
-                            <h4 class="card-title">Implementation Roadmap</h4>
-                            <p>Timeline 16 minggu dengan breakdown 5 fase dan 23 aktivitas memberikan clarity tentang resource commitment yang diperlukan</p>
-                        </div>
-
-                        <div class="card">
-                            <h4 class="card-title">Stakeholder Alignment Framework</h4>
-                            <p>RACI matrix melibatkan 13 unit kerja memberikan basis untuk koordinasi dan accountability</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3.2 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">3.2</span>
-                        Foundation untuk Further Assessment
-                    </h3>
-
-                    <p style="margin-bottom: 1.5rem;">Dokumentasi yang telah disiapkan menjadi foundation yang solid untuk assessment lebih mendalam oleh unit-unit terkait:</p>
-
-                    <div class="grid-2">
-                        <div class="info-box">
-                            <h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">🎯 Untuk Risk Management</h4>
-                            <p>Draft memo dengan 24 pertanyaan kritis yang terstruktur memudahkan Risk Division untuk melakukan assessment komprehensif terhadap risk feasibility</p>
-                        </div>
-
-                        <div class="info-box">
-                            <h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">✅ Untuk Compliance</h4>
-                            <p>Draft memo dengan breakdown aspek regulatory (OJK, UU PDP, administrasi kredit, pelaporan, AML) memudahkan Compliance Division untuk assessment compliance feasibility</p>
-                        </div>
-
-                        <div class="info-box">
-                            <h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">📊 Untuk Akunting</h4>
-                            <p>Materi meeting yang mencakup mekanisme pencatatan dan pelaporan memudahkan koordinasi untuk finalisasi accounting treatment</p>
-                        </div>
-
-                        <div class="info-box">
-                            <h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">💻 Untuk IT</h4>
-                            <p>Requirements yang terdefinisi dalam overview document menjadi basis untuk penyusunan SR/BRD formal</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3.3 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">3.3</span>
-                        Quality & Professional Standards
-                    </h3>
-
-                    <p style="margin-bottom: 1.5rem;">Pekerjaan yang telah diselesaikan mencakup:</p>
-
-                    <div class="success-box">
-                        <ul class="list-styled">
-                            <li><strong>Comprehensive Coverage:</strong> Mencakup seluruh aspek project dari strategic rationale, business model, operational flow, risk management, infrastructure, hingga KPI framework</li>
-                            <li><strong>Structured Approach:</strong> Menggunakan framework profesional (RACI matrix, timeline management, risk categorization, KPI framework)</li>
-                            <li><strong>Interactive Format:</strong> Dashboard HTML interaktif memudahkan navigasi dan pemahaman oleh stakeholders dari berbagai background</li>
-                            <li><strong>Bilingual Documentation:</strong> Dokumentasi dalam bahasa Indonesia dan Inggris memudahkan komunikasi dengan berbagai level manajemen</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- BAB IV -->
-            <section class="section">
-                <h2 class="section-title">
-                    <span class="section-number">4</span>
-                    LESSONS LEARNED DAN REKOMENDASI
-                </h2>
-
-                <!-- 4.1 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">4.1</span>
-                        Key Insights dari Proses Pengerjaan
-                    </h3>
-
-                    <p style="margin-bottom: 1.5rem;">Selama proses perancangan dan dokumentasi project ini, beberapa insights penting yang dapat dipetik:</p>
-
-                    <div class="card">
-                        <h4 class="card-title">Complexity Underestimation Risk</h4>
-                        <p>Project yang pada awalnya terlihat sebagai solusi channeling sederhana ternyata memiliki kompleksitas yang jauh lebih tinggi ketika di-deep-dive dari perspektif risk, compliance, accounting, dan legal. Hal ini mengajarkan pentingnya thorough analysis sebelum commit ke implementasi.</p>
-                    </div>
-
-                    <div class="card">
-                        <h4 class="card-title">First-of-its-Kind Innovation Challenge</h4>
-                        <p>Sebagai model bisnis yang belum pernah diterapkan di BWS, tidak ada preseden atau template yang dapat diikuti. Setiap aspek harus dirancang from scratch dengan pertimbangan yang sangat hati-hati terhadap implikasi jangka panjang.</p>
-                    </div>
-
-                    <div class="card">
-                        <h4 class="card-title">Multi-Stakeholder Coordination Difficulty</h4>
-                        <p>Keterlibatan 13 unit kerja dengan priorities dan perspectives yang berbeda memerlukan coordination mechanism yang sangat robust. RACI matrix saja tidak cukup tanpa strong project governance dan clear escalation path.</p>
-                    </div>
-
-                    <div class="card">
-                        <h4 class="card-title">Importance of Proper Timing</h4>
-                        <p>Meskipun ada urgency untuk menyelamatkan portfolio Rp 90 M, rushing ke implementation tanpa proper foundation (risk assessment, compliance clarity, legal framework) dapat menciptakan risiko yang lebih besar di masa depan.</p>
-                    </div>
-                </div>
-
-                <!-- 4.2 -->
-                <div class="subsection">
-                    <h3 class="subsection-title">
-                        <span class="subsection-number">4.2</span>
-                        Alternative Path Forward (jika Go-Decision)
-                    </h3>
-
-                    <p style="margin-bottom: 1.5rem;">Jika setelah assessment mendalam dari Risk, Compliance, dan Legal, keputusan adalah untuk proceed, maka alternative path yang lebih prudent adalah:</p>
-
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-content">
-                                <div class="timeline-title">Phased Approach</div>
-                                <p>Memulai dengan pilot yang lebih kecil (misalnya 100-200 debitur) untuk validate model sebelum scale ke 610 debitur penuh</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content">
-                                <div class="timeline-title">Strengthened Risk Controls</div>
-                                <p>Implementasi additional controls berdasarkan rekomendasi Risk Management (misalnya lower DSR threshold, enhanced documentation verification)</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content">
-                                <div class="timeline-title">Regulatory Pre-clearance</div>
-                                <p>Jika Compliance assessment merekomendasikan, melakukan konsultasi informal dengan OJK sebelum implementation</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content">
-                                <div class="timeline-title">Robust Governance</div>
-                                <p>Establish strong project governance dengan weekly steering committee dan clear escalation mechanism</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- PENUTUP -->
-            <section class="section">
-                <h2 class="section-title">
-                    <span class="section-number">🎓</span>
-                    PENUTUP
-                </h2>
-
-                <div class="quote">
-                    Portfolio kerja ini menggambarkan comprehensive effort yang telah dilakukan untuk merancang dan mendokumentasikan Business Channeling Pilot Project sebagai strategi mitigasi NPL untuk 610 debitur dengan total outstanding Rp 90 Miliar.
-                </div>
-
-                <div class="success-box">
-                    <h3 style="margin-bottom: 1rem; font-weight: 700; color: var(--success-color);">📋 Pekerjaan yang telah diselesaikan mencakup:</h3>
-                    <ul class="list-styled">
-                        <li>Dokumentasi overview komprehensif (8 bab) yang mencakup seluruh aspek project</li>
-                        <li>Dashboard project management interaktif dengan RACI matrix dan timeline 16 minggu</li>
-                        <li>Materi koordinasi untuk Akunting & Pelaporan</li>
-                        <li>Draft memo untuk Risk Management dengan 24 pertanyaan kritis</li>
-                        <li>Draft memo untuk Compliance dengan 18 pertanyaan kritis</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <h3 style="margin-bottom: 1rem; font-weight: 700; color: var(--secondary-color);">💎 Value Proposition:</h3>
-                    <p>Dokumentasi ini memberikan foundation yang solid untuk pengambilan keputusan strategis dan menjadi basis untuk assessment mendalam oleh Risk Management, Compliance, Accounting, Legal, dan IT divisions. Dengan dokumentasi komprehensif ini, leadership memiliki complete picture tentang benefit, cost, risk, dan requirement untuk membuat informed decision.</p>
-                </div>
-
-                <div class="highlight-box">
-                    <h3 style="margin-bottom: 1rem; font-weight: 700; color: var(--warning-color);">⚡ Rekomendasi:</h3>
-                    <p>Mengingat tingkat kompleksitas project dan dependency yang masih outstanding, direkomendasikan untuk melakukan <strong>strategic pause</strong> untuk deep assessment dari Risk, Compliance, dan Legal sebelum membuat final Go/No-Go decision. Ini bukan indikasi kegagalan, tetapi merupakan prudent approach untuk memastikan foundation yang solid jika project dilanjutkan.</p>
-                </div>
-
-                <div class="card">
-                    <h4 class="card-title">Catatan Akhir</h4>
-                    <p style="margin-bottom: 1rem;">Pekerjaan ini dilakukan dengan dedikasi tinggi dan komitmen untuk menghasilkan dokumentasi berkualitas profesional yang dapat menjadi basis untuk strategic decision making. Apapun keputusan yang diambil nantinya, effort yang telah dilakukan telah memberikan value dalam bentuk:</p>
-                    
-                    <ul class="list-styled">
-                        <li>Deep understanding tentang kompleksitas channeling business model</li>
-                        <li>Comprehensive risk identification yang dapat dijadikan basis untuk future similar initiatives</li>
-                        <li>Framework dan template yang dapat di-reuse untuk project-project inovatif lainnya</li>
-                        <li>Lessons learned tentang pentingnya thorough analysis sebelum commitment ke complex initiatives</li>
-                    </ul>
-                </div>
-
-                <div style="text-align: center; padding: 2rem; margin-top: 2rem; background: var(--bg-accent); border-radius: 12px;">
-                    <h3 style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 1rem;">--- END OF PORTFOLIO ---</h3>
-                    <p style="color: var(--text-secondary); font-style: italic;">Dokumentasi Lengkap Business Channeling Pilot Project</p>
-                </div>
-            </section>
-        </div>
-
-        <!-- Footer -->
-        <div class="footer">
-            <div class="footer-content">
-                <div class="footer-title">Portfolio Kerja Business Channeling Project</div>
-                <p>Dokumen ini merupakan hasil kerja komprehensif yang mencakup seluruh aspek perancangan dan dokumentasi untuk Business Channeling Pilot Project dengan Kopnuspos sebagai strategi mitigasi NPL.</p>
-                <p style="margin-top: 1rem; font-size: 0.875rem;">
-                    <strong>Periode:</strong> November 2025 - Desember 2025 | 
-                    <strong>Status:</strong> Design & Documentation Phase Completed
-                </p>
-            </div>
-        </div>
-    </div>
+<div class="container">
+<!-- Header -->
+<div class="header">
+<div class="header-content">
+<h1>PORTFOLIO KERJA</h1>
+<h2>BUSINESS CHANNELING PILOT PROJECT</h2>
+<p>Kopnuspos Strategic Partnership Initiative</p>
+</div>
+</div>
+
+<!-- Meta Information -->
+<div class="meta-info">
+<div class="meta-grid">
+<div class="meta-item">
+<div class="meta-icon">📊</div>
+<div class="meta-content">
+<h4>Divisi</h4>
+<p>Pension Business Division</p>
+</div>
+</div>
+<div class="meta-item">
+<div class="meta-icon">📅</div>
+<div class="meta-content">
+<h4>Periode Pengerjaan</h4>
+<p>November 2025 - Desember 2025</p>
+</div>
+</div>
+<div class="meta-item">
+<div class="meta-icon">✅</div>
+<div class="meta-content">
+<h4>Status Project</h4>
+<p>Design & Documentation Phase Completed</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Content -->
+<div class="content">
+<!-- Executive Summary -->
+<section class="section">
+<h2 class="section-title">
+<span class="section-number">📋</span>
+EXECUTIVE SUMMARY
+</h2>
+
+<p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8;">
+Dokumen ini merupakan portfolio kerja komprehensif yang menggambarkan seluruh pekerjaan perancangan dan dokumentasi yang telah diselesaikan untuk Business Channeling Pilot Project dengan Kopnuspos. Project ini dirancang sebagai strategi mitigasi NPL untuk menyelamatkan 610 debitur dengan total outstanding Rp 90 Miliar yang terdampak kebijakan PT Taspen April 2025.
+</p>
+
+<div class="danger-box">
+<h3 style="margin-bottom: 1rem; font-weight: 700; color: var(--danger-color);">⚠️ KONTEKS KRITIS PROJECT</h3>
+<div class="stats-grid" style="margin-top: 1rem;">
+<div class="stat-card" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+<div class="stat-value">610</div>
+<div class="stat-label">Debitur at Risk</div>
+</div>
+<div class="stat-card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+<div class="stat-value">Rp 90 M</div>
+<div class="stat-label">Total Outstanding</div>
+</div>
+<div class="stat-card" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+<div class="stat-value">55%</div>
+<div class="stat-label">dari Total Portofolio</div>
+</div>
+</div>
+<p style="margin-top: 1rem; font-weight: 600;">
+<strong>Strategic Impact:</strong> 55% dari total portofolio kredit pensiun BWS<br>
+<strong>Urgency:</strong> Risiko tinggi peningkatan NPL jika tidak ada solusi alternatif
+</p>
+</div>
+
+<div class="success-box">
+<h3 style="margin-bottom: 1rem; font-weight: 700; color: var(--success-color);">🎯 Pencapaian Utama:</h3>
+<ul class="list-styled">
+<li>Penyusunan dokumen overview komprehensif (8 bab) mencakup business model, risk analysis, operational flow, infrastructure requirements, dan KPI framework</li>
+<li>Desain matriks koordinasi lintas divisi dengan RACI framework yang jelas melibatkan 13 unit kerja</li>
+<li>Identifikasi dan dokumentasi seluruh aspek kritis yang memerlukan opini dari Risk Management dan Compliance Division</li>
+<li>Penyusunan timeline implementasi 16 minggu dengan 5 fase yang terstruktur</li>
+<li>Perancangan aspek akuntansi interim untuk memastikan compliance sejak hari pertama</li>
+</ul>
+</div>
+</section>
+
+<!-- BAB I -->
+<section class="section">
+<h2 class="section-title">
+<span class="section-number">1</span>
+RINGKASAN PEKERJAAN YANG TELAH DISELESAIKAN
+</h2>
+
+<!-- 1.1 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">1.1</span>
+Dokumentasi Strategis & Business Model
+</h3>
+
+<div class="card">
+<h4 class="card-title">Dokumen Overview Project Business Channeling</h4>
+<p style="margin-bottom: 1rem;">Telah diselesaikan penyusunan dokumen overview komprehensif dalam format HTML interaktif yang mencakup:</p>
+
+<div class="chapter-list">
+<div class="chapter-item">
+<div class="chapter-number">I</div>
+<div class="chapter-title">Ringkasan Eksekutif dan Rasional Bisnis</div>
+<div class="chapter-desc">Latar belakang masalah, objektif bisnis, ruang lingkup pilot project, dan mekanisme kerjasama channeling</div>
+</div>
+<div class="chapter-item">
+<div class="chapter-number">II</div>
+<div class="chapter-title">Analisis Situasi</div>
+<div class="chapter-desc">Identifikasi masalah utama (isu Taspen dan potensi NPL), justifikasi pemilihan mitra Kopnuspos</div>
+</div>
+<div class="chapter-item">
+<div class="chapter-number">III</div>
+<div class="chapter-title">Desain Model Bisnis</div>
+<div class="chapter-desc">Struktur model channeling, profil debitur, mekanisme 8 tahap pengajuan & persetujuan, mekanisme pencairan dengan DCRM, dan mekanisme angsuran bulanan</div>
+</div>
+<div class="chapter-item">
+<div class="chapter-number">IV</div>
+<div class="chapter-title">Proses Bisnis End-to-End</div>
+<div class="chapter-desc">7 fase dari data acquisition hingga exit mechanism</div>
+</div>
+<div class="chapter-item">
+<div class="chapter-number">V</div>
+<div class="chapter-title">Infrastruktur Pendukung</div>
+<div class="chapter-desc">Aplikasi internal, integrasi core banking, data security, audit trail, dan dashboard monitoring</div>
+</div>
+<div class="chapter-item">
+<div class="chapter-number">VI</div>
+<div class="chapter-title">Identifikasi Risiko Utama</div>
+<div class="chapter-desc">Risiko operasional (HIGH), hukum & kepatuhan (HIGH), kredit (HIGH), mitra (MEDIUM), dan koordinasi internal (MEDIUM)</div>
+</div>
+<div class="chapter-item">
+<div class="chapter-number">VII</div>
+<div class="chapter-title">Strategi Mitigasi</div>
+<div class="chapter-desc">Control mechanism untuk setiap kategori risiko yang teridentifikasi</div>
+</div>
+<div class="chapter-item">
+<div class="chapter-number">VIII</div>
+<div class="chapter-title">KPI & Evaluasi</div>
+<div class="chapter-desc">Framework evaluasi dengan Business KPI, Risk KPI, Operational KPI, Partner KPI, dan System KPI</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 1.2 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">1.2</span>
+Koordinasi & Project Management
+</h3>
+
+<div class="card">
+<h4 class="card-title">Dashboard Project Management Interaktif</h4>
+<p style="margin-bottom: 1rem;">Telah dikembangkan dashboard HTML interaktif yang berfungsi sebagai:</p>
+
+<div class="grid-2">
+<div class="info-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">🎯 Strategic Foundation Page</h4>
+<p>Menjelaskan 5 pilar strategis project yang mencakup:</p>
+<div class="pill-list" style="margin-top: 0.75rem;">
+<span class="pill">Strategi Penyelamatan Portofolio</span>
+<span class="pill">Infrastruktur Data & Sistem</span>
+<span class="pill">Solusi Akuntansi Interim</span>
+<span class="pill">Tata Kelola Operasional & SOP</span>
+<span class="pill">Matriks RACI & Timeline</span>
+</div>
+</div>
+
+<div class="info-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">📅 Timeline Management</h4>
+<p>Pemetaan 16 minggu pelaksanaan dalam:</p>
+<ul style="margin-top: 0.75rem; padding-left: 1.5rem;">
+<li>5 fase utama</li>
+<li>23 aktivitas detail</li>
+<li>Milestone tracking</li>
+</ul>
+</div>
+
+<div class="info-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">📊 RACI Matrix</h4>
+<p>Matriks tanggung jawab melibatkan 13 unit kerja:</p>
+<div style="font-size: 0.875rem; margin-top: 0.5rem; line-height: 1.6;">
+Bisnis Pensiun, Kemitraan, MIS Data, Loan Review, Loan Monitoring, Ops Kredit, IT CBS, IT Non-CBS, Legal, S&F, Compliance, Risk, Unit Bisnis
+</div>
+</div>
+
+<div class="info-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">✅ Activity Tracking</h4>
+<p>Sistem pelacakan progress dengan:</p>
+<ul style="margin-top: 0.75rem; padding-left: 1.5rem;">
+<li>Status monitoring (not-started, in-progress, blocked, done)</li>
+<li>PIC assignment</li>
+<li>Progress indicator</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 1.3 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">1.3</span>
+Aspek Akuntansi & Pelaporan
+</h3>
+
+<div class="card">
+<h4 class="card-title">Bahan Meeting Koordinasi dengan Akunting & Pelaporan</h4>
+<p style="margin-bottom: 1rem;">Telah disiapkan materi komprehensif untuk koordinasi dengan divisi Akunting & Pelaporan mencakup:</p>
+
+<ul class="list-styled">
+<li>Mekanisme pencatatan akuntansi untuk skema channeling yang berbeda dari kredit konvensional</li>
+<li>Perlakuan akuntansi untuk rekening penampungan debitur (bukan rekening pribadi)</li>
+<li>Mekanisme pelaporan ke OJK (LBU) dan SLIK dengan pertimbangan struktur three-party</li>
+<li>Disclosure requirements dalam laporan keuangan terkait kerjasama channeling</li>
+</ul>
+</div>
+</div>
+
+<!-- 1.4 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">1.4</span>
+Identifikasi Aspek Kritis untuk Risk & Compliance
+</h3>
+
+<div class="grid-2">
+<div class="card">
+<h4 class="card-title">Draft Memo Propose untuk Risk Management Division</h4>
+<p style="margin-bottom: 1rem;">Telah diidentifikasi dan didokumentasikan aspek-aspek kritis yang memerlukan opini Risk Management:</p>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Kategori Risiko</th>
+<th>Pertanyaan Kritis untuk Opini</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="badge badge-high">Risiko Operasional</span></td>
+<td>
+<ul style="margin: 0; padding-left: 1.5rem;">
+<li>Kecukupan DCRM dua tahap untuk mitigasi fraud & data fiktif</li>
+<li>Risk appetite terhadap model TBO (pencairan tanpa dokumen fisik)</li>
+<li>Batasan nilai maksimal per debitur atau % portfolio</li>
+<li>Mekanisme follow-up jika dokumen 30 hari tidak lengkap</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><span class="badge badge-high">Risiko Kredit</span></td>
+<td>
+<ul style="margin: 0; padding-left: 1.5rem;">
+<li>Penilaian struktur BWS pemilik dana tapi debitur tidak berhubungan langsung</li>
+<li>Risiko penyalahgunaan dana via rekening penampungan & intermediary</li>
+<li>Posisi legal BWS dalam collection (perjanjian kredit dengan Kopnuspos)</li>
+<li>Validasi proof of receipt ke debitur & evaluasi DSR 95%</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><span class="badge badge-medium">Risiko Mitra</span></td>
+<td>
+<ul style="margin: 0; padding-left: 1.5rem;">
+<li>Tingkat ketergantungan BWS pada kinerja Kopnuspos</li>
+<li>Kekuatan klausul buy back dengan wording "mengupayakan"</li>
+<li>Contingency plan untuk keterlambatan bulk payment, terminasi kerjasama, atau kesulitan keuangan Kopnuspos</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><span class="badge badge-medium">Risiko Konsentrasi</span></td>
+<td>
+<ul style="margin: 0; padding-left: 1.5rem;">
+<li>Exposure Rp 90 M pada satu mitra</li>
+<li>Batasan maksimal portfolio channeling terhadap total aset</li>
+<li>Strategi diversifikasi jika di-scale up</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><span class="badge badge-high">Risiko Reputasi</span></td>
+<td>
+<ul style="margin: 0; padding-left: 1.5rem;">
+<li>Penilaian risiko jika pilot gagal</li>
+<li>Kebutuhan communication strategy & complaint handling</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h4 class="card-title">Draft Memo Propose untuk Compliance Division</h4>
+<p style="margin-bottom: 1rem;">Telah diidentifikasi dan didokumentasikan aspek-aspek kritis yang memerlukan opini Compliance:</p>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Aspek Compliance</th>
+<th>Pertanyaan Kritis untuk Opini</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kerangka Regulasi</strong></td>
+<td>
+<ul style="margin: 0; padding-left: 1.5rem;">
+<li>Compliance dengan ketentuan OJK untuk kerjasama dengan pihak ketiga</li>
+<li>Klasifikasi status Kopnuspos dalam regulasi perbankan</li>
+<li>Kebutuhan izin/registrasi/notifikasi khusus ke OJK</li>
+<li>Gap compliance dari struktur perjanjian debitur-Kopnuspos</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><strong>PDP (UU 27/2022)</strong></td>
+<td>
+<ul style="margin: 0; padding-left: 1.5rem;">
+<li>Compliance data sharing 610 debitur dengan UU PDP</li>
+<li>Mekanisme consent debitur sebelum data dibagikan</li>
+<li>Dokumen yang perlu disiapkan (DPA, Confidentiality Agreement)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><strong>Dokumentasi Kredit</strong></td>
+<td>
+<ul style="margin: 0; padding-left: 1.5rem;">
+<li>Compliance model TBO dengan ketentuan administrasi kredit</li>
+<li>Compliance terhadap prinsip KYC dalam model TBO</li>
+<li>Kebutuhan persetujuan OJK untuk pilot dengan risiko dokumentasi tinggi</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><strong>Pelaporan Regulator</strong></td>
+<td>
+<ul style="margin: 0; padding-left: 1.5rem;">
+<li>Mekanisme pelaporan channeling dalam LBU ke OJK</li>
+<li>Pelaporan ke SLIK (kreditor: BWS atau Kopnuspos?)</li>
+<li>Disclosure khusus dalam laporan keuangan</li>
+<li>Pelaporan restrukturisasi/NPL & kebutuhan special reporting</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><strong>AML/CTF</strong></td>
+<td>
+<ul style="margin: 0; padding-left: 1.5rem;">
+<li>Penerapan CDD dalam channeling (rely on KYC Kopnuspos?)</li>
+<li>Transaction monitoring untuk bulk payment mechanism</li>
+<li>Memastikan Kopnuspos menerapkan prinsip AML/CTF</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BAB II -->
+<section class="section">
+<h2 class="section-title">
+<span class="section-number">2</span>
+KOMPLEKSITAS PROJECT DAN DEPENDENCY ANALYSIS
+</h2>
+
+<!-- 2.1 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">2.1</span>
+Tingkat Kompleksitas Project
+</h3>
+
+<p style="margin-bottom: 1.5rem;">Project Business Channeling memiliki tingkat kompleksitas yang sangat tinggi dengan karakteristik sebagai berikut:</p>
+
+<div class="grid-2">
+<div class="highlight-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem;">🔄 Multi-Stakeholder Coordination</h4>
+<p>Melibatkan 13 unit kerja internal BWS dengan peran dan tanggung jawab yang saling terkait, ditambah koordinasi eksternal dengan Kopnuspos dan PT Pos</p>
+</div>
+
+<div class="danger-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem;">⚠️ High Risk by Design</h4>
+<p>Model TBO (To Be Observed) dengan pencairan tanpa dokumen fisik lengkap di awal merupakan pendekatan yang inherently high-risk dan memerlukan assessment mendalam</p>
+</div>
+
+<div class="highlight-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem;">📜 Regulatory Uncertainty</h4>
+<p>Struktur three-party (BWS-Kopnuspos-Debitur) belum ada preseden di BWS dan memerlukan clarity dari perspektif compliance dan legal</p>
+</div>
+
+<div class="info-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem;">💻 Technical Integration Complexity</h4>
+<p>Memerlukan modifikasi Core Banking System, pengembangan middleware/non-CBS, dan integrasi data dari file TXT mitra</p>
+</div>
+
+<div class="success-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem;">📊 Accounting Innovation</h4>
+<p>Memerlukan desain mekanisme pencatatan akuntansi baru yang berbeda dari kredit konvensional</p>
+</div>
+</div>
+</div>
+
+<!-- 2.2 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">2.2</span>
+Critical Dependencies
+</h3>
+
+<p style="margin-bottom: 1.5rem;">Keberhasilan implementasi project ini bergantung pada beberapa faktor kritis yang saat ini masih dalam proses klarifikasi:</p>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Dependency Area</th>
+<th>Current Status</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Risk Management Opini</strong></td>
+<td><span class="badge badge-medium">Draft memo tersedia, belum diajukan formal</span></td>
+<td>Menentukan risk appetite, risk limits, dan kelayakan model TBO</td>
+</tr>
+<tr>
+<td><strong>Compliance Opini</strong></td>
+<td><span class="badge badge-medium">Draft memo tersedia, belum diajukan formal</span></td>
+<td>Menentukan compliance dengan OJK, UU PDP, dan kebutuhan legal opinion</td>
+</tr>
+<tr>
+<td><strong>Akuntansi Solution</strong></td>
+<td><span class="badge badge-medium">Materi koordinasi tersedia, belum meeting formal</span></td>
+<td>Menentukan mekanisme pencatatan dan pelaporan yang compliant</td>
+</tr>
+<tr>
+<td><strong>IT Infrastructure</strong></td>
+<td><span class="badge badge-info">Requirements terdefinisi, belum SR/BRD formal</span></td>
+<td>Timeline 6 minggu untuk development CBS dan non-CBS</td>
+</tr>
+<tr>
+<td><strong>Legal Documentation</strong></td>
+<td><span class="badge badge-info">Framework terdefinisi</span></td>
+<td>Finalisasi MoU, perjanjian kredit</td>
+</tr>
+<tr>
+<td><strong>Management Direction</strong></td>
+<td><span class="badge badge-high">Belum ada arahan formal untuk Go/No-Go decision</span></td>
+<td>Menentukan apakah project dilanjutkan atau di-hold untuk kajian lebih mendalam</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- 2.3 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">2.3</span>
+Gap Analysis
+</h3>
+
+<p style="margin-bottom: 1.5rem;">Berdasarkan pemetaan komprehensif yang telah dilakukan, berikut adalah gap yang masih ada:</p>
+
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-title">Strategic Clarity Gap</div>
+<p>Belum ada keputusan strategis dari manajemen apakah project ini akan dilanjutkan mengingat tingkat kompleksitas dan risk yang tinggi</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-title">Risk Appetite Gap</div>
+<p>Belum ada guidance dari Risk Management tentang acceptable risk level untuk model TBO dan channeling structure</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-title">Regulatory Clarity Gap</div>
+<p>Belum ada assessment dari Compliance tentang compliance dengan regulasi OJK, UU PDP, dan kebutuhan komunikasi formal dengan regulator</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-title">Accounting Treatment Gap</div>
+<p>Belum ada finalisasi mekanisme pencatatan akuntansi dan pelaporan yang compliant untuk skema channeling</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-title">Operational Readiness Gap</div>
+<p>Belum ada finalisasi SOP operasional, sistem IT, dan training untuk unit bisnis yang akan menjalankan pilot</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BAB III -->
+<section class="section">
+<h2 class="section-title">
+<span class="section-number">3</span>
+VALUE PROPOSITION PEKERJAAN YANG TELAH DILAKUKAN
+</h2>
+
+<!-- 3.1 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">3.1</span>
+Kontribusi terhadap Strategic Decision Making
+</h3>
+
+<p style="margin-bottom: 1.5rem;">Pekerjaan yang telah diselesaikan memberikan value signifikan dalam mendukung pengambilan keputusan strategis:</p>
+
+<div class="grid-2">
+<div class="card">
+<h4 class="card-title">Comprehensive Risk Visibility</h4>
+<p>Dokumentasi lengkap seluruh risiko (operasional, kredit, mitra, konsentrasi, compliance, reputasi) memungkinkan leadership untuk memahami fully informed decision landscape</p>
+</div>
+
+<div class="card">
+<h4 class="card-title">Clear Trade-off Analysis</h4>
+<p>Perbandingan antara benefit (penyelamatan portfolio Rp 90 M, validasi model bisnis baru) dengan cost dan risk memberikan basis untuk cost-benefit analysis</p>
+</div>
+
+<div class="card">
+<h4 class="card-title">Implementation Roadmap</h4>
+<p>Timeline 16 minggu dengan breakdown 5 fase dan 23 aktivitas memberikan clarity tentang resource commitment yang diperlukan</p>
+</div>
+
+<div class="card">
+<h4 class="card-title">Stakeholder Alignment Framework</h4>
+<p>RACI matrix melibatkan 13 unit kerja memberikan basis untuk koordinasi dan accountability</p>
+</div>
+</div>
+</div>
+
+<!-- 3.2 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">3.2</span>
+Foundation untuk Further Assessment
+</h3>
+
+<p style="margin-bottom: 1.5rem;">Dokumentasi yang telah disiapkan menjadi foundation yang solid untuk assessment lebih mendalam oleh unit-unit terkait:</p>
+
+<div class="grid-2">
+<div class="info-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">🎯 Untuk Risk Management</h4>
+<p>Draft memo dengan 24 pertanyaan kritis yang terstruktur memudahkan Risk Division untuk melakukan assessment komprehensif terhadap risk feasibility</p>
+</div>
+
+<div class="info-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">✅ Untuk Compliance</h4>
+<p>Draft memo dengan breakdown aspek regulatory (OJK, UU PDP, administrasi kredit, pelaporan, AML) memudahkan Compliance Division untuk assessment compliance feasibility</p>
+</div>
+
+<div class="info-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">📊 Untuk Akunting</h4>
+<p>Materi meeting yang mencakup mekanisme pencatatan dan pelaporan memudahkan koordinasi untuk finalisasi accounting treatment</p>
+</div>
+
+<div class="info-box">
+<h4 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">💻 Untuk IT</h4>
+<p>Requirements yang terdefinisi dalam overview document menjadi basis untuk penyusunan SR/BRD formal</p>
+</div>
+</div>
+</div>
+
+<!-- 3.3 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">3.3</span>
+Quality & Professional Standards
+</h3>
+
+<p style="margin-bottom: 1.5rem;">Pekerjaan yang telah diselesaikan mencakup:</p>
+
+<div class="success-box">
+<ul class="list-styled">
+<li><strong>Comprehensive Coverage:</strong> Mencakup seluruh aspek project dari strategic rationale, business model, operational flow, risk management, infrastructure, hingga KPI framework</li>
+<li><strong>Structured Approach:</strong> Menggunakan framework profesional (RACI matrix, timeline management, risk categorization, KPI framework)</li>
+<li><strong>Interactive Format:</strong> Dashboard HTML interaktif memudahkan navigasi dan pemahaman oleh stakeholders dari berbagai background</li>
+<li><strong>Bilingual Documentation:</strong> Dokumentasi dalam bahasa Indonesia dan Inggris memudahkan komunikasi dengan berbagai level manajemen</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- BAB IV -->
+<section class="section">
+<h2 class="section-title">
+<span class="section-number">4</span>
+LESSONS LEARNED DAN REKOMENDASI
+</h2>
+
+<!-- 4.1 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">4.1</span>
+Key Insights dari Proses Pengerjaan
+</h3>
+
+<p style="margin-bottom: 1.5rem;">Selama proses perancangan dan dokumentasi project ini, beberapa insights penting yang dapat dipetik:</p>
+
+<div class="card">
+<h4 class="card-title">Complexity Underestimation Risk</h4>
+<p>Project yang pada awalnya terlihat sebagai solusi channeling sederhana ternyata memiliki kompleksitas yang jauh lebih tinggi ketika di-deep-dive dari perspektif risk, compliance, accounting, dan legal. Hal ini mengajarkan pentingnya thorough analysis sebelum commit ke implementasi.</p>
+</div>
+
+<div class="card">
+<h4 class="card-title">First-of-its-Kind Innovation Challenge</h4>
+<p>Sebagai model bisnis yang belum pernah diterapkan di BWS, tidak ada preseden atau template yang dapat diikuti. Setiap aspek harus dirancang from scratch dengan pertimbangan yang sangat hati-hati terhadap implikasi jangka panjang.</p>
+</div>
+
+<div class="card">
+<h4 class="card-title">Multi-Stakeholder Coordination Difficulty</h4>
+<p>Keterlibatan 13 unit kerja dengan priorities dan perspectives yang berbeda memerlukan coordination mechanism yang sangat robust. RACI matrix saja tidak cukup tanpa strong project governance dan clear escalation path.</p>
+</div>
+
+<div class="card">
+<h4 class="card-title">Importance of Proper Timing</h4>
+<p>Meskipun ada urgency untuk menyelamatkan portfolio Rp 90 M, rushing ke implementation tanpa proper foundation (risk assessment, compliance clarity, legal framework) dapat menciptakan risiko yang lebih besar di masa depan.</p>
+</div>
+</div>
+
+<!-- 4.2 -->
+<div class="subsection">
+<h3 class="subsection-title">
+<span class="subsection-number">4.2</span>
+Alternative Path Forward (jika Go-Decision)
+</h3>
+
+<p style="margin-bottom: 1.5rem;">Jika setelah assessment mendalam dari Risk, Compliance, dan Legal, keputusan adalah untuk proceed, maka alternative path yang lebih prudent adalah:</p>
+
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-title">Phased Approach</div>
+<p>Memulai dengan pilot yang lebih kecil (misalnya 100-200 debitur) untuk validate model sebelum scale ke 610 debitur penuh</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-title">Strengthened Risk Controls</div>
+<p>Implementasi additional controls berdasarkan rekomendasi Risk Management (misalnya lower DSR threshold, enhanced documentation verification)</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-title">Regulatory Pre-clearance</div>
+<p>Jika Compliance assessment merekomendasikan, melakukan konsultasi informal dengan OJK sebelum implementation</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-content">
+<div class="timeline-title">Robust Governance</div>
+<p>Establish strong project governance dengan weekly steering committee dan clear escalation mechanism</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PENUTUP -->
+<section class="section">
+<h2 class="section-title">
+<span class="section-number">🎓</span>
+PENUTUP
+</h2>
+
+<div class="quote">
+Portfolio kerja ini menggambarkan comprehensive effort yang telah dilakukan untuk merancang dan mendokumentasikan Business Channeling Pilot Project sebagai strategi mitigasi NPL untuk 610 debitur dengan total outstanding Rp 90 Miliar.
+</div>
+
+<div class="success-box">
+<h3 style="margin-bottom: 1rem; font-weight: 700; color: var(--success-color);">📋 Pekerjaan yang telah diselesaikan mencakup:</h3>
+<ul class="list-styled">
+<li>Dokumentasi overview komprehensif (8 bab) yang mencakup seluruh aspek project</li>
+<li>Dashboard project management interaktif dengan RACI matrix dan timeline 16 minggu</li>
+<li>Materi koordinasi untuk Akunting & Pelaporan</li>
+<li>Draft memo untuk Risk Management dengan 24 pertanyaan kritis</li>
+<li>Draft memo untuk Compliance dengan 18 pertanyaan kritis</li>
+</ul>
+</div>
+
+<div class="info-box">
+<h3 style="margin-bottom: 1rem; font-weight: 700; color: var(--secondary-color);">💎 Value Proposition:</h3>
+<p>Dokumentasi ini memberikan foundation yang solid untuk pengambilan keputusan strategis dan menjadi basis untuk assessment mendalam oleh Risk Management, Compliance, Accounting, Legal, dan IT divisions. Dengan dokumentasi komprehensif ini, leadership memiliki complete picture tentang benefit, cost, risk, dan requirement untuk membuat informed decision.</p>
+</div>
+
+<div class="highlight-box">
+<h3 style="margin-bottom: 1rem; font-weight: 700; color: var(--warning-color);">⚡ Curent Status:</h3>
+<p>Mengingat tingkat kompleksitas project maka saat ini di ambil langkah <strong>strategic pause</strong> untuk deep assessment dari Risk, Compliance, dan Legal sebelum membuat final Go/No-Go decision. Ini bukan indikasi kegagalan, tetapi merupakan prudent approach untuk memastikan foundation yang solid jika project dilanjutkan.</p>
+</div>
+
+<div class="card">
+<h4 class="card-title">Catatan Akhir</h4>
+<p style="margin-bottom: 1rem;">Pekerjaan ini dilakukan dengan dedikasi tinggi dan komitmen untuk menghasilkan dokumentasi berkualitas profesional yang dapat menjadi basis untuk strategic decision making. Apapun keputusan yang diambil nantinya, effort yang telah dilakukan telah memberikan value dalam bentuk:</p>
+
+<ul class="list-styled">
+<li>Deep understanding tentang kompleksitas channeling business model</li>
+<li>Comprehensive risk identification yang dapat dijadikan basis untuk future similar initiatives</li>
+<li>Framework dan template yang dapat di-reuse untuk project-project inovatif lainnya</li>
+<li>Lessons learned tentang pentingnya thorough analysis sebelum commitment ke complex initiatives</li>
+</ul>
+</div>
+
+<div style="text-align: center; padding: 2rem; margin-top: 2rem; background: var(--bg-accent); border-radius: 12px;">
+<h3 style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 1rem;">--- END OF PORTFOLIO ---</h3>
+<p style="color: var(--text-secondary); font-style: italic;">Dokumentasi Lengkap Business Channeling Pilot Project</p>
+</div>
+</section>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+<div class="footer-content">
+<div class="footer-title">Portfolio Kerja Business Channeling Project</div>
+<p>Dokumen ini merupakan hasil kerja komprehensif yang mencakup seluruh aspek perancangan dan dokumentasi untuk Business Channeling Pilot Project dengan Kopnuspos sebagai strategi mitigasi NPL.</p>
+<p style="margin-top: 1rem; font-size: 0.875rem;">
+<strong>Periode:</strong> November 2025 - Desember 2025 | 
+<strong>Status:</strong> Design & Documentation Phase Completed
+</p>
+</div>
+</div>
+</div>
 </body>
 </html>
-
